@@ -1,17 +1,19 @@
 """This module serves as the entry point for the program."""
+
 from balance.balance import Balance
-from balance.balance_observer import LowBalanceAlertObserver
-from balance.balance_observer import PrintObserver
-from transaction.transaction import Transaction
-from transaction.transaction_category import TransactionCategory
-from transaction.transaction_adapter import TransactionAdapter
+from balance.balance_observer import LowBalanceAlertObserver, PrintObserver
 from transaction.external_income_transaction import ExternalFreelanceIncome
+from transaction.transaction import Transaction
+from transaction.transaction_adapter import TransactionAdapter
+from transaction.transaction_category import TransactionCategory
 
 
 def main():
     print("Adding transactions...")
-   
-    # TODO: Create balance and add observers
+
+    balance = Balance.get_instance()
+    balance.register_observer(LowBalanceAlertObserver(50))
+    balance.register_observer(PrintObserver())
 
     # Create standard transactions
     transactions = [
@@ -28,7 +30,9 @@ def main():
 
     all_transactions = transactions + [adapted_transaction]
 
-    # TODO: Apply all transactions to balance
+    for transaction in all_transactions:
+        balance.apply_transaction(transaction)
+
 
 if __name__ == "__main__":
     main()
