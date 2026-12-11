@@ -14,7 +14,7 @@ class Transaction:
         return f"{self.__class__.__name__}(${self.amount}, category='{self.category}')"
 
     def __eq__(self, other):
-        if not isinstance(other, Transaction):
-            return False
+        if type(other) is not self.__class__:
+            return NotImplemented
 
         return self.amount == other.amount and self.category == other.category
