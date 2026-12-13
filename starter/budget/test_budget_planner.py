@@ -105,7 +105,7 @@ class TestFiftyThirtyTwentyRuleBudgeting(unittest.TestCase):
         actual = self._budgeting_strategy.evaluate(balance_report)
         self.assertEqual(actual, "OK")
 
-    def test_budget_strategy_wanrs_when_all_category_exceeds_budget(self):
+    def test_budget_strategy_warns_when_all_category_exceeds_budget(self):
         balance_report = BalanceReport(
             total_balance=447,
             total_income=1_500,
@@ -124,7 +124,7 @@ class TestFiftyThirtyTwentyRuleBudgeting(unittest.TestCase):
         )
         self.assertEqual(actual, expected)
 
-    def test_budget_strategy_wanrs_when_a_category_exceeds_budget(self):
+    def test_budget_strategy_warns_when_a_category_exceeds_budget(self):
         cases = [
             (
                 "Needs exceeds budget",
@@ -144,7 +144,7 @@ class TestFiftyThirtyTwentyRuleBudgeting(unittest.TestCase):
         ]
         for label, balance_report, expected in cases:
             with self.subTest(
-                msg=label, balace_report=balance_report, expected=expected
+                msg=label, balance_report=balance_report, expected=expected
             ):
                 actual = self._budgeting_strategy.evaluate(balance_report)
                 self.assertEqual(actual, expected)

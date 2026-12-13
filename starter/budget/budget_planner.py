@@ -1,10 +1,11 @@
 from balance.balance import BalanceReport
 from balance.balance_observer import IBalanceObserver
+from transaction.transaction import Transaction
 
 
 class BudgetingStrategy:
     def evaluate(self, balance_report):
-        raise NotImplementedError("Subclasses must implement update method.")
+        raise NotImplementedError("Subclasses must implement evaluate method.")
 
 
 class BudgetPlanner(IBalanceObserver):
@@ -17,7 +18,7 @@ class BudgetPlanner(IBalanceObserver):
     def set_strategy(self, strategy: BudgetingStrategy):
         self._strategy = strategy
 
-    def update(self, balance_report, transaction):
+    def update(self, balance_report, transaction: Transaction):
         self._last_balance_report = balance_report.copy()
         self._last_transaction = transaction.copy()
         self._evaluation_result = self._strategy.evaluate(self._last_balance_report)

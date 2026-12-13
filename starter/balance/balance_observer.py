@@ -11,7 +11,7 @@ class PrintObserver(IBalanceObserver):
     def update(self, balance_report, transaction):
         """Print balance update message."""
         print(
-            f"balance was updated to ${balance_report.total_balance}. applied transaction: {transaction}')"
+            f"balance was updated to ${balance_report.total_balance}. applied transaction: {transaction}"
         )
 
 

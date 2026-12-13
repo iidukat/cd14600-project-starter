@@ -51,7 +51,7 @@ class Balance:
                 )
             case _:
                 raise ValueError(
-                    f"Invalid trancaston category. category: {transaction.category}"
+                    f"Invalid transaction category. category: {transaction.category}"
                 )
 
         self._notify(transaction)
