@@ -1,3 +1,14 @@
-# Purpose of this Folder
-
-This folder should contain the scaffolded project files to get a student started on their project. This repo will be added to the Classroom for students to use, so please do not have any solutions in this folder.
+# Reflection
+- Four design patterns
+    - Singleton (starter/balance/balance.py)
+        - Balance enforces a single shared instance via __new__ and get_instance().
+    - Adapter (starter/transaction/transaction_adapter.py)
+        - TransactionAdapter converts ExternalFreelanceIncome (starter/transaction/external_income_transaction.py) into Transaction (starter/transaction/transaction.py) without modifying the external class.
+    - Observer (starter/balance/balance_observer.py, starter/budget/budget_planner.py)
+        - Balance.apply_transaction() broadcasts updates to PrintObserver, LowBalanceAlertObserver, and BudgetPlanner.
+    - Strategy (starter/budget/budget_planner.py)
+        - BudgetPlanner delegates budget checks to ZeroBasedBudgeting or FiftyThirtyTwentyRuleBudgeting, with runtime strategy switching demonstrated in starter/main.py.
+- Challenge
+    - Added TransactionSubcategory and TransactionExpenseCategory (NEEDS, WANTS, GOALS, OTHERS), extended Transaction with subcategory.
+    - Structured Balance around BalanceDetail and BalanceDetail.Expenses to track income and per-category expenses separately, generating immutable-style snapshots via BalanceReport.
+    - Updated IBalanceObserver.update to receive balance_report instead of raw balance state, and introduced BudgetPlanner with FiftyThirtyTwentyRuleBudgeting and ZeroBasedBudgeting strategies wired into main.py.
