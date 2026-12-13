@@ -2,16 +2,26 @@
 
 from balance.balance import Balance
 from balance.balance_observer import LowBalanceAlertObserver, PrintObserver
+from budget.budget_planner import (
+    BudgetPlanner,
+    FiftyThirtyTwentyRuleBudgeting,
+    ZeroBasedBudgeting,
+)
 from transaction.external_income_transaction import ExternalFreelanceIncome
 from transaction.transaction import Transaction
 from transaction.transaction_adapter import TransactionAdapter
-from transaction.transaction_category import TransactionCategory
+from transaction.transaction_category import (
+    TransactionCategory,
+    TransactionExpenseCategory,
+)
 
 
 def main():
     print("Adding transactions...")
 
     balance = Balance.get_instance()
+    budget_planner = BudgetPlanner(ZeroBasedBudgeting(50))
+    balance.register_observer(budget_planner)
     balance.register_observer(LowBalanceAlertObserver(50))
     balance.register_observer(PrintObserver())
 
@@ -32,6 +42,11 @@ def main():
 
     for transaction in all_transactions:
         balance.apply_transaction(transaction)
+
+    budget_planner.set_strategy(FiftyThirtyTwentyRuleBudgeting(1500))
+    balance.apply_transaction(
+        Transaction(350, TransactionCategory.EXPENSE, TransactionExpenseCategory.GOALS)
+    )
 
 
 if __name__ == "__main__":

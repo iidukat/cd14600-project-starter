@@ -2,16 +2,16 @@
 
 
 class IBalanceObserver:
-    def update(self, balance, transaction):
+    def update(self, balance_report, transaction):
         """Handle balance updates."""
         raise NotImplementedError("Subclasses must implement update method.")
 
 
 class PrintObserver(IBalanceObserver):
-    def update(self, balance, transaction):
+    def update(self, balance_report, transaction):
         """Print balance update message."""
         print(
-            f"balance was updated to ${balance}. applied transaction: {transaction}')"
+            f"balance was updated to ${balance_report.total_balance}. applied transaction: {transaction}')"
         )
 
 
@@ -20,5 +20,5 @@ class LowBalanceAlertObserver(IBalanceObserver):
         self.threshold = threshold
         self.alert_triggered = False
 
-    def update(self, balance, transaction):
-        self.alert_triggered = balance < self.threshold
+    def update(self, balance_report, transaction):
+        self.alert_triggered = balance_report.total_balance < self.threshold
