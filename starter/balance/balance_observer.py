@@ -11,7 +11,8 @@ class PrintObserver(IBalanceObserver):
     def update(self, balance_report, transaction):
         """Print balance update message."""
         print(
-            f"balance was updated to ${balance_report.total_balance}. applied transaction: {transaction}"
+            f"balance was updated to ${balance_report.total_balance}. "
+            f"applied transaction: {transaction}"
         )
 
 
@@ -22,3 +23,5 @@ class LowBalanceAlertObserver(IBalanceObserver):
 
     def update(self, balance_report, transaction):
         self.alert_triggered = balance_report.total_balance < self.threshold
+        if self.alert_triggered:
+            print(f"Low balance alert: ${balance_report.total_balance}")

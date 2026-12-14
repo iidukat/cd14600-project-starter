@@ -15,16 +15,15 @@ class Balance:
 
     def __new__(cls):
         if cls._instance is None:
-            cls._instance = super().__new__(cls)
+            instance = super().__new__(cls)
+            instance._balance_detail = cls.BalanceDetail()
+            instance._observers = []
+            cls._instance = instance
         return cls._instance
 
     @classmethod
     def get_instance(cls):
         return cls()
-
-    def __init__(self):
-        self._balance_detail = self.BalanceDetail()
-        self._observers = []
 
     def reset(self):
         self._balance_detail = self.BalanceDetail()
@@ -51,7 +50,8 @@ class Balance:
                 )
             case _:
                 raise ValueError(
-                    f"Invalid transaction category. category: {transaction.category}"
+                    "Invalid transaction category. "
+                    f"category: {transaction.category}"
                 )
 
         self._notify(transaction)
@@ -122,14 +122,20 @@ class Balance:
         def add_income(self, amount):
             self._income += amount
 
-        def add_expense(self, amount, category=TransactionExpenseCategory.OTHERS):
+        def add_expense(
+            self, amount, category=TransactionExpenseCategory.OTHERS
+        ):
             self._expenses.add(amount, category)
 
         def total_balance(self):
             return self._income - self._expenses.total()
 
         def summary(self):
-            return f"balance: ${self.total_balance()}, income: ${self._income}, expenses: ${self._expenses.total()}"
+            return (
+                f"balance: ${self.total_balance()}, "
+                f"income: ${self._income}, "
+                f"expenses: ${self._expenses.total()}"
+            )
 
         def to_report(self):
             return BalanceReport(
@@ -143,13 +149,21 @@ class Balance:
             )
 
         def __str__(self):
-            return f"{self.__class__.__name__}(_income={self._income}, _expenses={self._expenses})"
+            return (
+                f"{self.__class__.__name__}("
+                f"_income={self._income}, "
+                f"_expenses={self._expenses}"
+                ")"
+            )
 
         def __eq__(self, other):
             if type(other) is not self.__class__:
                 return NotImplemented
 
-            return self._income == other._income and self._expenses == other._expenses
+            return (
+                self._income == other._income
+                and self._expenses == other._expenses
+            )
 
 
 class BalanceReport:

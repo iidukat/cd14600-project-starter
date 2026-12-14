@@ -28,13 +28,15 @@ def main():
     # Create standard transactions
     transactions = [
         Transaction(100, TransactionCategory.INCOME),
-        Transaction(50, TransactionCategory.EXPENSE),
+        Transaction(60, TransactionCategory.EXPENSE),
         Transaction(200, TransactionCategory.INCOME),
         Transaction(75, TransactionCategory.EXPENSE),
     ]
 
     # Create an external income transaction (via Adapter pattern)
-    freelance_income = ExternalFreelanceIncome(1200, "INV-98765", "Mobile App Project")
+    freelance_income = ExternalFreelanceIncome(
+        1200, "INV-98765", "Mobile App Project"
+    )
     adapter = TransactionAdapter(freelance_income)
     adapted_transaction = adapter.to_transaction()
 
@@ -43,10 +45,15 @@ def main():
     for transaction in all_transactions:
         balance.apply_transaction(transaction)
 
+    print(budget_planner.evaluation_result)
+
     budget_planner.set_strategy(FiftyThirtyTwentyRuleBudgeting(1500))
     balance.apply_transaction(
-        Transaction(350, TransactionCategory.EXPENSE, TransactionExpenseCategory.GOALS)
+        Transaction(
+            350, TransactionCategory.EXPENSE, TransactionExpenseCategory.GOALS
+        )
     )
+    print(budget_planner.evaluation_result)
 
 
 if __name__ == "__main__":

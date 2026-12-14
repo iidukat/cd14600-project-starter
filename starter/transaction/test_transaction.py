@@ -22,7 +22,13 @@ class TestTransaction(unittest.TestCase):
         )
         self.assertEqual(
             str(t),
-            "Transaction($50, category='TransactionCategory.EXPENSE', subcategory='TransactionExpenseCategory.WANTS')",
+            (
+                "Transaction("
+                "$50, "
+                "category='TransactionCategory.EXPENSE', "
+                "subcategory='TransactionExpenseCategory.WANTS'"
+                ")"
+            ),
         )
 
     def test_transaction_equality(self):

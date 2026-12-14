@@ -1,7 +1,10 @@
 # transaction.py
 import copy
 
-from transaction.transaction_category import TransactionCategory, TransactionSubcategory
+from transaction.transaction_category import (
+    TransactionCategory,
+    TransactionSubcategory,
+)
 
 
 class Transaction:
@@ -18,7 +21,13 @@ class Transaction:
         self.subcategory = subcategory
 
     def __str__(self):
-        return f"{self.__class__.__name__}(${self.amount}, category='{self.category}', subcategory='{self.subcategory}')"
+        return (
+            f"{self.__class__.__name__}("
+            f"${self.amount}, "
+            f"category='{self.category}', "
+            f"subcategory='{self.subcategory}'"
+            ")"
+        )
 
     def __eq__(self, other):
         if type(other) is not self.__class__:

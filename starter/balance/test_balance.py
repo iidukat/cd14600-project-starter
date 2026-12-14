@@ -8,7 +8,9 @@ from transaction.transaction_category import (
 )
 
 
-def _create_balance_detail_expenses_instance(needs=0, wants=0, goals=0, others=0):
+def _create_balance_detail_expenses_instance(
+    needs=0, wants=0, goals=0, others=0
+):
     instance = Balance.BalanceDetail.Expenses()
     instance._needs = needs
     instance._wants = wants
@@ -55,6 +57,13 @@ class TestBalance(unittest.TestCase):
         self.assertEqual(self.balance._balance_detail, expected_balance_detail)
         self.assertEqual(self.balance.get_balance(), 100)
 
+    def test_shared_balance_preserves_income(self):
+        self.balance.add_income(100)
+        retrieved = Balance.get_instance()
+
+        self.assertIs(retrieved, self.balance)
+        self.assertEqual(retrieved.get_balance(), 100)
+
     def test_add_expense(self):
         self.balance.add_expense(40)
         expected_balance_detail = _create_balance_detail_instance(
@@ -82,7 +91,9 @@ class TestBalance(unittest.TestCase):
             60, TransactionCategory.EXPENSE, TransactionExpenseCategory.WANTS
         )
         self.balance.apply_transaction(t)
-        expected_balance_detail = _create_balance_detail_instance(expenses_for_wants=60)
+        expected_balance_detail = _create_balance_detail_instance(
+            expenses_for_wants=60
+        )
         self.assertEqual(self.balance._balance_detail, expected_balance_detail)
         self.assertEqual(self.balance.get_balance(), -60)
 
@@ -120,13 +131,17 @@ class TestBalanceDetailExpenses(unittest.TestCase):
     def test_balance_detail_expenses_equality_to_the_same_reference(self):
         self.assertEqual(self._expenses, self._expenses)
 
-    def test_balance_detail_expenses_equality_to_logical_equivalent_instance(self):
+    def test_balance_detail_expenses_equality_to_equivalent_instance(
+        self,
+    ):
         other_expenses = _create_balance_detail_expenses_instance(
             needs=200, wants=150, goals=100, others=50
         )
         self.assertEqual(self._expenses, other_expenses)
 
-    def test_balance_detail_expenses_equality_to_non_logical_equivalent_instance(self):
+    def test_balance_detail_expenses_equality_to_non_equivalent_instance(
+        self,
+    ):
         cases = [
             "_needs",
             "_wants",
@@ -144,7 +159,7 @@ class TestBalanceDetailExpenses(unittest.TestCase):
     def test_balance_detail_expenses_equality_to_none(self):
         self.assertNotEqual(self._expenses, None)
 
-    def test_balance_detail_expenses_equality_to_different_class_instance(self):
+    def test_balance_detail_expenses_equality_to_another_class_instance(self):
         class DummyExpenses:
             pass
 
@@ -202,13 +217,23 @@ class TestBalanceDetail(unittest.TestCase):
         )
 
     def test_balance_detail_str(self):
-        expected = "BalanceDetail(_income=1001, _expenses=Expenses(_needs=200, _wants=150, _goals=100, _others=50))"
+        expected = (
+            "BalanceDetail("
+            "_income=1001, "
+            "_expenses=Expenses("
+            "_needs=200, "
+            "_wants=150, "
+            "_goals=100, "
+            "_others=50"
+            ")"
+            ")"
+        )
         self.assertEqual(str(self._balance_detail), expected)
 
     def test_balance_detail_equality_to_the_same_reference(self):
         self.assertEqual(self._balance_detail, self._balance_detail)
 
-    def test_balance_detail_equality_to_logical_equivalent_instance(self):
+    def test_balance_detail_equality_to_equivalent_instance(self):
         other_balance_detail = _create_balance_detail_instance(
             income=1_001,
             expenses_for_needs=200,
@@ -218,7 +243,7 @@ class TestBalanceDetail(unittest.TestCase):
         )
         self.assertEqual(self._balance_detail, other_balance_detail)
 
-    def test_balance_detail_equality_to_non_logical_equivalent_instance(self):
+    def test_balance_detail_equality_to_non_equivalent_instance(self):
         cases = [
             ("_income", 11_001),
             (
@@ -243,7 +268,7 @@ class TestBalanceDetail(unittest.TestCase):
     def test_balance_detail_equality_to_none(self):
         self.assertNotEqual(self._balance_detail, None)
 
-    def test_balance_detail_equality_to_different_class_instance(self):
+    def test_balance_detail_equality_to_another_class_instance(self):
         class DummyBalanceDetail:
             pass
 
@@ -313,13 +338,23 @@ class TestBalanceReport(unittest.TestCase):
         self.assertEqual(self._balance_report.expenses_for_others, 50)
 
     def test_balance_report_str(self):
-        expected = "BalanceReport(total_balance=501, total_income=1001, total_expenses=500, expenses_for_needs=200, expenses_for_wants=150, expenses_for_goals=100, expenses_for_others=50)"
+        expected = (
+            "BalanceReport("
+            "total_balance=501, "
+            "total_income=1001, "
+            "total_expenses=500, "
+            "expenses_for_needs=200, "
+            "expenses_for_wants=150, "
+            "expenses_for_goals=100, "
+            "expenses_for_others=50"
+            ")"
+        )
         self.assertEqual(str(self._balance_report), expected)
 
     def test_balance_report_equality_to_the_same_reference(self):
         self.assertEqual(self._balance_report, self._balance_report)
 
-    def test_balance_report_equality_to_logical_equivalent_instance(self):
+    def test_balance_report_equality_to_equivalent_instance(self):
         other_balance_report = BalanceReport(
             total_balance=501,
             total_income=1_001,
@@ -331,7 +366,7 @@ class TestBalanceReport(unittest.TestCase):
         )
         self.assertEqual(self._balance_report, other_balance_report)
 
-    def test_balance_report_equality_to_non_logical_equivalent_instance(self):
+    def test_balance_report_equality_to_non_equivalent_instance(self):
 
         cases = [
             "total_balance",
@@ -360,7 +395,7 @@ class TestBalanceReport(unittest.TestCase):
     def test_balance_report_equality_to_none(self):
         self.assertNotEqual(self._balance_report, None)
 
-    def test_balance_report_equality_to_different_class_instance(self):
+    def test_balance_report_equality_to_another_class_instance(self):
         class DummyBalanceReport:
             pass
 

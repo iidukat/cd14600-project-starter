@@ -47,7 +47,8 @@ class TestBudgetPlanner(unittest.TestCase):
         self.assertEqual(budget_planner._last_transaction, transaction)
         self.assertIsNot(budget_planner._last_transaction, transaction)
         self.assertIs(
-            budget_strategy._passed_balance_report, budget_planner._last_balance_report
+            budget_strategy._passed_balance_report,
+            budget_planner._last_balance_report,
         )
         self.assertEqual(
             budget_planner._evaluation_result,
@@ -79,7 +80,9 @@ class TestBudgetPlanner(unittest.TestCase):
             expenses_for_others=0,
         )
 
-        self.assertEqual(budget_planner._last_balance_report, expected_balance_report)
+        self.assertEqual(
+            budget_planner._last_balance_report, expected_balance_report
+        )
         self.assertEqual(budget_planner._last_transaction, transaction)
         self.assertEqual(
             budget_planner._evaluation_result,
@@ -92,7 +95,9 @@ class TestFiftyThirtyTwentyRuleBudgeting(unittest.TestCase):
         budget = 1_000
         self._budgeting_strategy = FiftyThirtyTwentyRuleBudgeting(budget)
 
-    def test_budget_strategy_says_ok_when_any_category_does_not_exceed_budget(self):
+    def test_budget_strategy_says_ok_when_any_category_does_not_exceed_budget(
+        self,
+    ):
         balance_report = BalanceReport(
             total_balance=450,
             total_income=1_500,
@@ -155,14 +160,16 @@ class TestZeroBasedBudgeting(unittest.TestCase):
         buffer = 100
         self._budgeting_strategy = ZeroBasedBudgeting(buffer)
 
-    def test_budgeting_strategy_says_ok_when_expenses_does_not_exceed_income(self):
+    def test_budgeting_strategy_says_ok_when_expenses_does_not_exceed_income(
+        self,
+    ):
         balance_report = BalanceReport(
             total_income=500, total_expenses=500, expenses_for_needs=500
         )
         actual = self._budgeting_strategy.evaluate(balance_report)
         self.assertEqual(actual, "OK")
 
-    def test_budgeting_strategy_says_ok_when_expenses_exceeds_income_but_does_not_exceed_by_more_buffer(
+    def test_budgeting_strategy_says_ok_when_expenses_falls_in_income_buffer(
         self,
     ):
         balance_report = BalanceReport(
@@ -171,7 +178,9 @@ class TestZeroBasedBudgeting(unittest.TestCase):
         actual = self._budgeting_strategy.evaluate(balance_report)
         self.assertEqual(actual, "OK")
 
-    def test_budgeting_strategy_warns_when_expenses_exceeds_income_by_more_buffer(self):
+    def test_budgeting_strategy_warns_when_expenses_exceeds_income_over_buffer(
+        self,
+    ):
         balance_report = BalanceReport(
             total_income=500, total_expenses=601, expenses_for_needs=601
         )

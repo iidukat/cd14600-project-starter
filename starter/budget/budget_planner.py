@@ -21,7 +21,13 @@ class BudgetPlanner(IBalanceObserver):
     def update(self, balance_report, transaction: Transaction):
         self._last_balance_report = balance_report.copy()
         self._last_transaction = transaction.copy()
-        self._evaluation_result = self._strategy.evaluate(self._last_balance_report)
+        self._evaluation_result = self._strategy.evaluate(
+            self._last_balance_report
+        )
+
+    @property
+    def evaluation_result(self):
+        return self._evaluation_result
 
 
 class FiftyThirtyTwentyRuleBudgeting(BudgetingStrategy):
@@ -39,17 +45,29 @@ class FiftyThirtyTwentyRuleBudgeting(BudgetingStrategy):
 
         if self._budget_for_needs < balance_report.expenses_for_needs:
             over_budgets.append(
-                ("Needs", self._budget_for_needs, balance_report.expenses_for_needs)
+                (
+                    "Needs",
+                    self._budget_for_needs,
+                    balance_report.expenses_for_needs,
+                )
             )
 
         if self._budget_for_wants < balance_report.expenses_for_wants:
             over_budgets.append(
-                ("Wants", self._budget_for_wants, balance_report.expenses_for_wants)
+                (
+                    "Wants",
+                    self._budget_for_wants,
+                    balance_report.expenses_for_wants,
+                )
             )
 
         if self._budget_for_goals < balance_report.expenses_for_goals:
             over_budgets.append(
-                ("Goals", self._budget_for_goals, balance_report.expenses_for_goals)
+                (
+                    "Goals",
+                    self._budget_for_goals,
+                    balance_report.expenses_for_goals,
+                )
             )
 
         over_budget_messages = [
@@ -68,7 +86,10 @@ class ZeroBasedBudgeting(BudgetingStrategy):
         self._buffer = buffer
 
     def evaluate(self, balance_report: BalanceReport):
-        if balance_report.total_income + self._buffer < balance_report.total_expenses:
+        if (
+            balance_report.total_income + self._buffer
+            < balance_report.total_expenses
+        ):
             result = (
                 "Over budget. "
                 f"income=${balance_report.total_income}, "
