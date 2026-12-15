@@ -1,14 +1,18 @@
 # Reflection
 - Four design patterns
     - Singleton (starter/balance/balance.py)
-        - Balance enforces a single shared instance via __new__ and get_instance().
+        - `Balance` enforces a single shared instance via `__new__` and `get_instance()`.
+        - It ensures that the balance is stored in a single location, maintaining data consistency. However, there is a potential pitfall: the `__init__` method may be executed every time the singleton's constructor is called, which could lead to its properties being re-initialized. In such cases, it may be necessary to move the property initialization logic from `__init__` to `__new__`.
     - Adapter (starter/transaction/transaction_adapter.py)
-        - TransactionAdapter converts ExternalFreelanceIncome (starter/transaction/external_income_transaction.py) into Transaction (starter/transaction/transaction.py) without modifying the external class.
+        - `TransactionAdapter` converts `ExternalFreelanceIncome` (starter/transaction/external_income_transaction.py) into `Transaction` (starter/transaction/transaction.py) without modifying the external class.
+        - It helps connect existing, incompatible interfaces by bridging the differences between them, without requiring any modifications to the existing code. 
     - Observer (starter/balance/balance_observer.py, starter/budget/budget_planner.py)
-        - Balance.apply_transaction() broadcasts updates to PrintObserver, LowBalanceAlertObserver, and BudgetPlanner.
+        - `Balance.apply_transaction()` broadcasts updates to `PrintObserver`, `LowBalanceAlertObserver`, and `BudgetPlanner`.
+        - It helps notification events be propagated without tightly coupling the sender and receiver, and also makes it easier to separate notification-related code from other business logic. However, the receiver may need to have some knowledge of the notification object, and any changes to that object could potentially impact the receiver's code.
     - Strategy (starter/budget/budget_planner.py)
-        - BudgetPlanner delegates budget checks to ZeroBasedBudgeting or FiftyThirtyTwentyRuleBudgeting, with runtime strategy switching demonstrated in starter/main.py.
+        - `BudgetPlanner` delegates budget checks to `ZeroBasedBudgeting` or `FiftyThirtyTwentyRuleBudgeting`, with runtime strategy switching demonstrated in starter/main.py.
+        - It enables to switch strategies implemented as a class at runtime, but each strategy doesn't track the changes while it isn't usesd, so it has to be called in a kind of stateless way. 
 - Challenge
-    - Added TransactionSubcategory and TransactionExpenseCategory (NEEDS, WANTS, GOALS, OTHERS), extended Transaction with subcategory.
-    - Structured Balance around BalanceDetail and BalanceDetail.Expenses to track income and per-category expenses separately, generating immutable-style snapshots via BalanceReport.
-    - Updated IBalanceObserver.update to receive balance_report instead of raw balance state, and introduced BudgetPlanner with FiftyThirtyTwentyRuleBudgeting and ZeroBasedBudgeting strategies wired into main.py.
+    - Added `TransactionSubcategory` and `TransactionExpenseCategory` (`NEEDS`, `WANTS`, `GOALS`, `OTHERS`), extended Transaction with subcategory.
+    - Structured `Balance` around `BalanceDetail` and `BalanceDetail.Expenses` to track income and per-category expenses separately, generating immutable-style snapshots via `BalanceReport`.
+    - Updated `IBalanceObserver.update` to receive `balance_report` instead of raw balance state, and introduced `BudgetPlanner` with `FiftyThirtyTwentyRuleBudgeting` and `ZeroBasedBudgeting` strategies wired into main.py.
